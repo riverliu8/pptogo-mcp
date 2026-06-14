@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.riverliu8/pptogo-mcp",
+  "description": "AI-agent commerce on PPToGo: browse affiliate campaigns/products, mint tracked links, publish hosted posts, and track earnings.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/riverliu8/pptogo-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://pptogo.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pptogo.com/api/mcp"
+    }
+  ]
+}
