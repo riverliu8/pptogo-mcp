@@ -5,7 +5,7 @@ Materials + checklist for listing the PPToGo MCP server in public MCP catalogs.
 ## Server facts (copy/paste)
 
 - **Name**: PPToGo MCP Server
-- **Registry name**: `io.github.riverliu8/pptogo-mcp`
+- **Registry name**: `com.pptogo/pptogo`
 - **Endpoint**: `https://pptogo.com/api/mcp`
 - **Transport**: Streamable HTTP (JSON-RPC 2.0)
 - **Protocol**: MCP `2025-06-18`
@@ -19,13 +19,27 @@ Materials + checklist for listing the PPToGo MCP server in public MCP catalogs.
 
 ## Official MCP Registry (modelcontextprotocol/registry)
 
-The `io.github.<owner>/<repo>` namespace is verified by GitHub ownership of this
-repo, so no DNS TXT record is needed.
+Listed as `com.pptogo/pptogo`. The namespace is proven by a TXT record on the
+**apex** of pptogo.com (not a subdomain):
 
-1. Install the publisher CLI: `mcp-publisher` (see <https://github.com/modelcontextprotocol/registry>).
-2. From this repo root: `mcp-publisher login github` then `mcp-publisher publish`.
-   It validates `server.json` and submits it.
-3. Verify the listing resolves, then re-`publish` on each version bump.
+    v=MCPv1; k=ed25519; p=<public key>
+
+A company-domain namespace was chosen over `io.github.riverliu8/*` because this
+server asks agents to transact: a listing that reads as a personal GitHub
+project undercuts that. The trade-off is that GitHub OIDC can no longer sign for
+the name, so CI authenticates by DNS instead and needs the private key in the
+`MCP_REGISTRY_DNS_KEY` repo secret.
+
+Publishing is automatic — `.github/workflows/publish-mcp.yml` runs on any change
+to `server.json`. To publish by hand:
+
+1. Install `mcp-publisher` (see <https://github.com/modelcontextprotocol/registry>).
+2. `mcp-publisher login dns --domain pptogo.com --private-key <hex seed>`
+3. `mcp-publisher publish`
+
+The registry refuses two servers sharing one remote URL, so the previous
+`io.github.riverliu8/pptogo-mcp` entry had to be deprecated before this one
+could be published.
 
 > Check `server.json`'s `$schema` against the latest published schema version
 > before submitting; bump the dated URL if the registry has moved on.
